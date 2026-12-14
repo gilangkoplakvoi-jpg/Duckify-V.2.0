@@ -30,7 +30,7 @@ Buat proyek BARU (jangan timpa proyek aplikasi LURA), lalu:
 2. Hitung hash baru: `sha256sum downloads/LURA.apk`
 3. Di `index.html` ubah: nomor versi, ukuran (MB), dan SHA-256 (cari `id="hash"`).
 4. Di `vercel.json` ubah nama berkas pada `Content-Disposition`.
-   Di `index.html` ubah juga `download="LURA-v1.0.apk"`.
+   Di `index.html` ubah juga `download="LURA-v0.1.apk"`.
 
 ## Menambah gambar pratinjau saat dibagikan
 
