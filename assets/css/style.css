@@ -1,118 +1,180 @@
 :root{
-  --bg:#0d0d0e; --fg:#f2efe9; --muted:#a39f97; --line:rgba(242,239,233,.16);
-  --card:#141416; --accent:#f6c744; --btn-bg:#f2efe9; --btn-fg:#0d0d0e; --dot:#e8761a;
-  --serif:"Young Serif",Georgia,"Times New Roman",serif;
-  --sans:"Geist","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bg:#0d0d0e; --fg:#f2efe9; --muted:#bcb8af; --line:rgba(242,239,233,.18);
+  --card:#14151c; --accent:#f6c744; --btn-bg:#f2efe9; --btn-fg:#0d0d0e; --dot:#e8761a; --shade:rgba(0,0,0,.55);
+  --pix:"Pixelify Sans",system-ui,-apple-system,"Segoe UI",Roboto,"DejaVu Sans",sans-serif;
+  --cap:"Silkscreen","Pixelify Sans",system-ui,"DejaVu Sans",sans-serif;
   --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --script:"Caveat","Segoe Print","Bradley Hand",cursive;
   --ease:cubic-bezier(.22,1,.36,1);
+  --u:4px;                                   /* 1 piksel pemandangan = 4px layar */
+  --sky:linear-gradient(to top,#34469a 0 56px,#2e3f8d 56px 112px,#283781 112px 168px,#223074 168px 224px,#1c2968 224px 280px,#17225c 280px 336px,#121c50 336px 392px,#0e1744 392px 448px,#0b123a 448px 504px,#080e30 504px);
+  --far:url(../scene/far-night.png); --mid:url(../scene/mid-night.png);
+  --ga:url(../scene/ground-night-a.png); --gb:url(../scene/ground-night-b.png);
+  --c1:url(../scene/cloud1-night.png); --c2:url(../scene/cloud2-night.png); --c3:url(../scene/cloud3-night.png);
   color-scheme:dark;
 }
 :root[data-theme="light"]{
-  --bg:#ede9e1; --fg:#151412; --muted:#5d5a54; --line:rgba(21,20,18,.18);
-  --card:#f5f2ec; --accent:#9a4505; --btn-bg:#151412; --btn-fg:#f5f2ec; --dot:#f6c744;
+  --bg:#ede9e1; --fg:#151412; --muted:#4a473f; --line:rgba(21,20,18,.2);
+  --card:#f5f2ec; --accent:#7a3500; --btn-bg:#151412; --btn-fg:#f5f2ec; --dot:#f6c744; --shade:rgba(21,20,18,.35);
+  --sky:linear-gradient(to top,#eaf7fd 0 56px,#dcf0fb 56px 112px,#cfe9f9 112px 168px,#c1e2f8 168px 224px,#b4dbf6 224px 280px,#a8d5f5 280px 336px,#9dcff3 336px 392px,#93caf2 392px);
+  --far:url(../scene/far-day.png); --mid:url(../scene/mid-day.png);
+  --ga:url(../scene/ground-day-a.png); --gb:url(../scene/ground-day-b.png);
+  --c1:url(../scene/cloud1-day.png); --c2:url(../scene/cloud2-day.png); --c3:url(../scene/cloud3-day.png);
   color-scheme:light;
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{background:var(--bg);color:var(--fg);font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased;transition:background-color 200ms var(--ease),color 200ms var(--ease)}
+body{position:relative;background:var(--bg);color:var(--fg);font:400 17px/28px var(--pix);-webkit-font-smoothing:none;font-smooth:never;transition:background-color 200ms var(--ease),color 200ms var(--ease)}
 a{color:inherit;text-decoration:none}
 svg{display:block;flex:none}
-.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
-.cap{font:500 13px/20px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.cap{font:400 13px/20px var(--cap);letter-spacing:.08em;text-transform:uppercase}
 
-/* Navigasi */
-.wrap.nav{padding-top:calc(env(safe-area-inset-top,0px) + 36px)}
-.bar{display:flex;align-items:center;gap:20px;padding-bottom:20px;border-bottom:2px solid var(--fg)}
-.logo{display:flex;align-items:center;gap:12px;font:500 22px/1 var(--sans);letter-spacing:-.01em;margin-right:auto}
-.logo img{width:44px;height:44px;border-radius:12px;background:#14151c;padding:4px}
-.bar nav{display:flex;gap:24px;color:var(--muted)}
-.bar nav a:hover{color:var(--fg)}
-.theme{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--fg);background:none;color:var(--fg);display:grid;place-items:center;cursor:pointer;transition:transform 150ms var(--ease)}
-.theme:active{transform:scale(.94)}
+/* ---------- Pemandangan pixel (di belakang hero) ---------- */
+.scene{position:absolute;left:0;right:0;top:0;height:var(--scene-h,100svh);overflow:hidden;z-index:-1;pointer-events:none;background:var(--sky);image-rendering:pixelated}
+.scene>*{position:absolute}
+.far,.mid,.ground i,.cloud,.orb,.orb i{image-rendering:pixelated}
+.far{left:0;right:0;bottom:80px;height:calc(40*var(--u));background:var(--far) repeat-x left bottom/calc(240*var(--u)) calc(40*var(--u))}
+.mid{left:0;right:0;bottom:72px;height:calc(36*var(--u));background:var(--mid) repeat-x left bottom/calc(240*var(--u)) calc(36*var(--u))}
+.ground{left:0;right:0;bottom:0;height:calc(24*var(--u))}
+.ground i{position:absolute;inset:0;background-repeat:repeat-x;background-position:left bottom;background-size:calc(240*var(--u)) calc(24*var(--u))}
+.ground .ga{background-image:var(--ga)} .ground .gb{background-image:var(--gb);animation:sway 1.1s steps(1) infinite}
+.cloud{left:-260px;opacity:.96;animation:drift linear infinite}
+.c1{top:14%;width:calc(40*var(--u));height:calc(16*var(--u));background:var(--c1) 0 0/100% 100%;animation-duration:150s;animation-delay:-40s}
+.c2{top:30%;width:calc(28*var(--u));height:calc(12*var(--u));background:var(--c2) 0 0/100% 100%;animation-duration:210s;animation-delay:-120s}
+.c3{top:6%;width:calc(52*var(--u));height:calc(18*var(--u));background:var(--c3) 0 0/100% 100%;animation-duration:260s;animation-delay:-200s}
+.orb{right:9%;top:132px;width:calc(28*var(--u));height:calc(28*var(--u))}
+.scene .sun i{position:absolute;inset:0;background-size:100% 100%}
+.scene .sun .a{background-image:url(../scene/sun-a.png)} .scene .sun .b{background-image:url(../scene/sun-b.png);animation:flick 1.2s steps(1) infinite}
+.scene .moon{background:url(../scene/moon.png) 0 0/100% 100%;animation:floaty 6s steps(3) infinite alternate}
+.scene .sun{animation:floaty 7s steps(4) infinite alternate}
+:root:not([data-theme="light"]) .scene .sun,:root[data-theme="light"] .scene .moon,:root[data-theme="light"] .scene .stars,:root[data-theme="light"] .scene .flies{display:none}
+.stars{inset:0 0 40% 0}
+.star{position:absolute;width:4px;height:4px;background:#fff;animation:twinkle 3.2s steps(1) infinite}
+.star.big{box-shadow:4px 0 #fff,-4px 0 #fff,0 4px #fff,0 -4px #fff}
+.star.warm{background:#ffe9a8;box-shadow:none}
+.flies{left:0;right:0;bottom:calc(20*var(--u));height:140px}
+.fly{position:absolute;width:4px;height:4px;background:#ffe27a;box-shadow:0 0 0 4px rgba(255,226,122,.14);animation:fly 9s steps(36) infinite,blink 2.4s steps(1) infinite}
+
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 560px))}}
+@keyframes sway{0%,50%{opacity:0}50.01%,100%{opacity:1}}
+@keyframes flick{0%,50%{opacity:0}50.01%,100%{opacity:1}}
+@keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+@keyframes twinkle{0%,100%{opacity:1}45%{opacity:.25}60%{opacity:1}80%{opacity:.5}}
+@keyframes blink{0%,70%{opacity:1}71%,100%{opacity:.15}}
+@keyframes fly{0%{transform:translate(0,0)}25%{transform:translate(28px,-20px)}50%{transform:translate(8px,-44px)}75%{transform:translate(-24px,-18px)}100%{transform:translate(0,0)}}
+
+/* ---------- Navigasi ---------- */
+.wrap.nav{padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+.bar{display:flex;align-items:center;gap:20px;padding-bottom:16px;border-bottom:4px solid var(--fg)}
+.logo{display:flex;align-items:flex-end;gap:12px;font:700 26px/1 var(--pix);margin-right:auto}
+.logo img{display:block;height:52px;width:auto;transform-origin:50% 100%}
+.logo:hover img{animation:hop .5s steps(4) 1}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}}
+.bar nav{display:flex;gap:24px;color:var(--fg);align-self:center}
+.bar nav a{padding:6px 0;border-bottom:3px solid transparent}
+.bar nav a:hover{border-bottom-color:var(--accent)}
+.theme{width:44px;height:44px;border:3px solid var(--fg);background:var(--bg);color:var(--fg);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 0 var(--shade);transition:transform 120ms steps(2),box-shadow 120ms steps(2)}
+.theme:active{transform:translateY(4px);box-shadow:0 0 0 var(--shade)}
 .theme .moon{display:none}
 :root[data-theme="light"] .theme .sun{display:none}
 :root[data-theme="light"] .theme .moon{display:block}
 
-/* Tombol pil */
-.btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 28px;border-radius:999px;background:var(--btn-bg);color:var(--btn-fg);font:500 17px/1 var(--sans);border:0;cursor:pointer;transition:transform 150ms var(--ease),opacity 150ms var(--ease)}
-.btn:hover{opacity:.92}
-.btn:active{transform:scale(.98)}
-.btn .dot{width:10px;height:10px;border-radius:50%;background:var(--dot)}
+/* ---------- Tombol pixel ---------- */
+.btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 28px;background:var(--btn-bg);color:var(--btn-fg);font:600 19px/1 var(--pix);border:3px solid var(--fg);border-radius:0;cursor:pointer;box-shadow:0 5px 0 var(--shade);transition:transform 120ms steps(2),box-shadow 120ms steps(2)}
+:root[data-theme="light"] .btn{border-color:#151412}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--shade)}
+.btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--shade)}
+.btn .dot{width:10px;height:10px;background:var(--dot);animation:blink 1.6s steps(1) infinite}
 .btn .i{width:20px;height:20px}
-.btn.caps{font:500 14px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.btn.caps{font:400 14px/1 var(--cap);letter-spacing:.06em;text-transform:uppercase}
 
-/* Hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;padding:64px 0 96px;align-items:start}
+/* ---------- Hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;padding:56px 0 72px;align-items:start}
 .kicker{color:var(--accent)}
-h1{font:400 clamp(52px,8.4vw,104px)/.98 var(--serif);letter-spacing:-.035em;margin-top:24px}
+h1{font:700 clamp(40px,6.4vw,80px)/1.06 var(--pix);letter-spacing:0;margin-top:24px;text-shadow:0 4px 0 var(--shade)}
 h1 .u{position:relative;white-space:nowrap}
-h1 .u svg{position:absolute;left:-2%;bottom:-.1em;width:104%;height:.2em;overflow:visible}
+h1 .u svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.2em;overflow:visible}
 .hero p.lede{margin-top:32px;font-size:20px;line-height:32px;color:var(--muted);max-width:34rem}
-.hero p.lede b{color:var(--fg);font-weight:500}
+.hero p.lede b{color:var(--fg);font-weight:600}
 .hero .btn{margin-top:40px}
 .meta{margin-top:24px;color:var(--muted);max-width:30rem}
 
-/* Ponsel dengan bingkai tebal */
-.stage{padding-top:8px}
-.note{white-space:nowrap;display:flex;align-items:flex-start;gap:8px;font:600 28px/28px var(--script);color:var(--accent);margin:0 0 12px 24px;transform:rotate(-3deg);transform-origin:left}
-.note svg{width:44px;height:36px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.phone{width:min(320px,100%);margin:0 auto;border:2px solid var(--fg);border-radius:44px;padding:8px;background:var(--bg)}
-.screen{border-radius:36px;overflow:hidden;background:#0f0f10;aspect-ratio:1080/2212}
+/* Ponsel: berdiri di atas rumput */
+.stage{padding-top:8px;margin-bottom:-28px}
+.note{white-space:nowrap;display:flex;align-items:flex-start;gap:8px;font:600 26px/28px var(--pix);color:var(--accent);margin:0 0 12px 24px}
+.note svg{width:44px;height:36px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;animation:nudge 1s steps(2) infinite}
+@keyframes nudge{50%{transform:translate(4px,4px)}}
+.phone{width:min(320px,100%);margin:0 auto;border:3px solid var(--fg);border-radius:36px;padding:8px;background:var(--bg);box-shadow:8px 8px 0 var(--shade)}
+.screen{border-radius:28px;overflow:hidden;background:#0f0f10;aspect-ratio:1080/2212}
 .screen img{display:block;width:100%;height:100%;object-fit:cover}
 
-/* Kartu rilis */
-.rel{border:1.5px solid var(--fg);border-radius:4px;padding:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;background:var(--card)}
-.badge{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:var(--btn-bg);color:var(--btn-fg)}
+/* ---------- Kartu rilis ---------- */
+#rilis{margin-top:72px}
+.rel{border:3px solid var(--fg);border-radius:0;padding:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;background:var(--card);box-shadow:8px 8px 0 var(--shade)}
+.badge{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;background:var(--btn-bg);color:var(--btn-fg)}
 .badge .i{width:18px;height:18px}
-.rel h2{font:400 clamp(32px,4.4vw,48px)/1.08 var(--serif);letter-spacing:-.025em;margin-top:24px}
+.rel h2{font:700 clamp(30px,4.2vw,46px)/1.1 var(--pix);letter-spacing:0;margin-top:24px}
 .rel .d{margin-top:16px;color:var(--muted);font-size:18px;line-height:28px}
 .rel .btn{margin-top:32px}
-.shield{display:flex;align-items:center;gap:8px;margin-top:20px;color:var(--muted);font-size:15px;line-height:22px}
+.shield{display:flex;align-items:center;gap:8px;margin-top:24px;color:var(--muted);font-size:16px;line-height:22px}
 .sub{color:var(--muted);margin-bottom:8px}
 .sub+.list{margin-bottom:32px}
-.list{border-top:1px solid var(--line)}
+.list{border-top:3px solid var(--fg)}
 .row{display:grid;grid-template-columns:36px 150px minmax(0,1fr);gap:12px;align-items:center;min-height:52px;padding:12px 0;border-bottom:1px solid var(--line)}
-.no{font:500 13px/20px var(--mono);color:var(--accent);letter-spacing:.04em}
+.no{font:400 13px/20px var(--cap);color:var(--accent);letter-spacing:.04em}
 .row .k{color:var(--muted)}
 .row .v{font-variant-numeric:tabular-nums}
 .mono{font:400 13px/20px var(--mono)}
 .hash{display:flex;align-items:center;gap:12px}
 .hash code{font:400 12px/20px var(--mono);word-break:break-all}
-.copy{width:36px;height:36px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:none;color:var(--fg);display:grid;place-items:center;cursor:pointer;transition:border-color 150ms var(--ease)}
+.copy{width:36px;height:36px;flex:none;border:3px solid var(--line);background:none;color:var(--fg);display:grid;place-items:center;cursor:pointer}
 .copy:hover{border-color:var(--fg)}
 
-/* Langkah pasang */
+/* ---------- Langkah pasang ---------- */
 .sec{padding:96px 0 0}
-.sec h2{font:400 clamp(36px,5.4vw,64px)/1.02 var(--serif);letter-spacing:-.03em;margin-top:12px}
-.steps{list-style:none;padding:0;margin-top:48px;border-top:2px solid var(--fg)}
+.sec h2{font:700 clamp(34px,5vw,60px)/1.04 var(--pix);letter-spacing:0;margin-top:12px}
+.steps{list-style:none;padding:0;margin-top:48px;border-top:4px solid var(--fg)}
 .step{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1.4fr);gap:24px;padding:32px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .step .no{font-size:15px}
-.step h3{font:500 24px/30px var(--sans);letter-spacing:-.01em}
-.step p{color:var(--muted);font-size:17px;line-height:28px}
-#web{display:none;margin-top:24px;color:var(--muted);font-size:15px}
-footer{margin-top:96px;padding:24px 0 40px;border-top:2px solid var(--fg);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:var(--muted)}
+.step h3{font:600 26px/32px var(--pix)}
+.step p{color:var(--muted);font-size:18px;line-height:28px}
+#web{display:none;margin-top:24px;color:var(--muted);font-size:16px}
+footer{margin-top:96px;padding:24px 0 24px;border-top:4px solid var(--fg);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:var(--muted)}
 
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.hero>*{animation:rise 520ms var(--ease) both}
-.hero>.stage{animation-delay:140ms}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ---------- Bebek jalan di rumput (penutup halaman) ---------- */
+.foot-scene{position:relative;height:calc(24*var(--u) + 100px);overflow:hidden;image-rendering:pixelated}
+.foot-scene .ground{position:absolute}
+.walker{position:absolute;left:2%;bottom:calc(19*var(--u));width:58px;height:96px;animation:walk 44s linear infinite;will-change:left}
+.walker img{display:block;width:100%;height:100%;image-rendering:pixelated;animation:waddle .5s steps(1) infinite}
+@keyframes waddle{0%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes walk{0%{left:2%;transform:scaleX(1)}47%{left:calc(98% - 58px);transform:scaleX(1)}50%{left:calc(98% - 58px);transform:scaleX(-1)}97%{left:2%;transform:scaleX(-1)}100%{left:2%;transform:scaleX(1)}}
+
+/* ---------- Masuk halaman ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero>*{animation:rise 560ms steps(6) both}
+.hero>.stage{animation-delay:160ms}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.scene .sun .b{opacity:0}.ground .gb{opacity:0}}
 
 @media (max-width:900px){
   .wrap{padding:0 20px}
-  .hero{grid-template-columns:1fr;gap:40px;padding:40px 0 72px}
+  .hero{grid-template-columns:1fr;gap:36px;padding:36px 0 56px}
   .hero p.lede{font-size:18px;line-height:30px}
   .rel{grid-template-columns:1fr;gap:40px;padding:28px 20px}
   .sec{padding-top:72px}
   .step{grid-template-columns:48px minmax(0,1fr);gap:8px 12px;padding:24px 0}
   .step p{grid-column:2}
   .note{margin-left:8px}
+  .orb{top:150px;right:6%}
 }
 @media (max-width:560px){
-  .bar{gap:16px}
-  .bar nav{gap:16px}
+  .orb{top:520px;right:5%;width:calc(21*var(--u));height:calc(21*var(--u))}
+}
+@media (max-width:560px){
+  .bar{gap:14px}
+  .bar nav{gap:14px}
+  .logo{font-size:24px}
   .btn{width:100%;justify-content:center}
   .row{grid-template-columns:32px minmax(0,1fr);row-gap:2px}
   .row .k,.row .v,.row .hash{grid-column:2}

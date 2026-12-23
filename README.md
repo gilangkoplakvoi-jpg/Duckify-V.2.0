@@ -12,7 +12,8 @@ vercel.json           header APK, cache, dan keamanan
 assets/
   css/style.css       semua gaya (tema gelap dan krem ada di sini)
   js/main.js          ganti tema, salin SHA-256, deteksi bukan-Android
-  img/                logo dan ikon
+  img/                logo, ikon, dan sprite bebek (duck-sprite.png)
+  scene/              aset pemandangan pixel (bukit, pohon, awan, matahari, bulan)
 downloads/
   LURA.apk            berkas yang diunduh pengunjung
 ```
