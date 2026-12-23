@@ -1,4 +1,4 @@
-/* LURA – ganti tema, salin SHA-256, deteksi perangkat */
+/* Duckify – ganti tema, salin SHA-256, deteksi perangkat */
 (function(){
   var root=document.documentElement;
   try{var t=localStorage.getItem('lura-theme');if(t==='light'||t==='dark')root.dataset.theme=t;}catch(e){}
